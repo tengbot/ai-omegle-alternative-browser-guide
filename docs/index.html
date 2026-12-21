@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Omegle Alternative Browser Guide — WebRTC Checklist &amp; Call Time Estimator</title>
+  <meta name="description" content="Interactive browser WebRTC mic/camera permission self-check (webcam off by default) and 6 cr/min call duration estimator for aivideochat.im. Strictly PG-13 / SFW safe browser chat.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tengbot.github.io/ai-omegle-alternative-browser-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Omegle Alternative Browser Guide — WebRTC Self-Check &amp; Estimator">
+  <meta property="og:description" content="Check microphone permissions, keep your webcam off by default, and estimate live AI video (6 cr/min) or voice (3 cr/min) minutes on aivideochat.im.">
+  <meta property="og:url" content="https://tengbot.github.io/ai-omegle-alternative-browser-guide/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Omegle Alternative Browser Guide — WebRTC Self-Check">
+  <meta name="twitter:description" content="PG-13 / SFW browser WebRTC troubleshooting checklist and 6 cr/min call duration estimator for aivideochat.im.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Browser WebRTC Checklist & Call Duration Estimator",
+        "url": "https://tengbot.github.io/ai-omegle-alternative-browser-guide/",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Interactive browser WebRTC permission checklist (camera off by default) and call-minute estimator for aivideochat.im.",
+        "license": "https://opensource.org/licenses/MIT",
+        "sameAs": [
+          "https://github.com/tengbot/ai-omegle-alternative-browser-guide",
+          "https://aivideochat.im/ai-omegle-alternative"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my webcam turned on automatically in AIVideoChat.im?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your webcam is off by default, optional live camera vision is never recorded, and uploaded portrait photos are deleted after 24 hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many minutes are included in the $9.90 Starter pack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The one-time $9.90 Starter pack includes 100 non-expiring credits, equal to 16+ minutes of live AI video (6 cr/min) or 33 minutes of live AI voice (3 cr/min), with guest checkout and zero auto-renewal."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-light: oklch(98.5% 0.005 288);
+      --bg-dark: oklch(14.5% 0.015 288);
+      --surface-light: oklch(100% 0 0);
+      --surface-dark: oklch(19% 0.018 288);
+      --surface-muted-light: oklch(95.2% 0.01 288);
+      --surface-muted-dark: oklch(23.5% 0.02 288);
+      --text-light: oklch(20% 0.02 288);
+      --text-dark: oklch(93% 0.01 288);
+      --muted-light: oklch(44% 0.02 288);
+      --muted-dark: oklch(72% 0.015 288);
+      --border-light: oklch(87% 0.014 288);
+      --border-dark: oklch(30% 0.022 288);
+      --accent-light: oklch(45% 0.17 288);
+      --accent-dark: oklch(76% 0.13 288);
+      --accent-ink-light: oklch(99% 0 0);
+      --accent-ink-dark: oklch(13% 0.02 288);
+      --ok-light: oklch(42% 0.14 152);
+      --ok-dark: oklch(76% 0.14 152);
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-ink: var(--accent-ink-light);
+      --ok: var(--ok-light);
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-ink: var(--accent-ink-dark);
+        --ok: var(--ok-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 1rem; }
+    .skip-link { position: absolute; inset-inline-start: -9999px; padding: 0.5rem 1rem; background: var(--accent); color: var(--accent-ink); font-weight: 600; z-index: 100; }
+    .skip-link:focus { inset-inline-start: 0; inset-block-start: 0; }
+    .wrap { max-inline-size: 64rem; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+
+    header.site-header { border-block-end: 1px solid var(--border); background: var(--surface); }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 0.9rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.93rem; color: var(--text); text-decoration: none; }
+    .brand-ring { inline-size: 0.72rem; block-size: 0.72rem; border-radius: 50%; border: 2.5px solid var(--accent); }
+    nav.top-nav { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; }
+    nav.top-nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav.top-nav a:hover { color: var(--accent); text-decoration: underline; }
+
+    main { padding-block: 2.25rem 3.5rem; }
+    .hero { padding-block-end: 2rem; border-block-end: 1px solid var(--border); margin-block-end: 2.25rem; }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; margin: 0 0 0.6rem; }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.45rem); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 0.85rem; max-inline-size: 28ch; }
+    .lead { font-size: 1.04rem; color: var(--muted); max-inline-size: 62ch; margin: 0 0 1.25rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.58rem 1rem; border-radius: 0.45rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 0.89rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn.primary:hover { opacity: 0.92; color: var(--accent-ink); }
+    .btn.sm { padding: 0.36rem 0.7rem; font-size: 0.8rem; }
+
+    .facts-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 0.75rem; margin-block-start: 1.5rem; }
+    .fact { background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.75rem 0.9rem; }
+    .fact-label { font-size: 0.75rem; color: var(--muted); display: block; margin-block-end: 0.2rem; }
+    .fact-value { font-size: 0.94rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    section { margin-block-end: 2.75rem; }
+    h2 { font-size: 1.35rem; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
+    .section-desc { color: var(--muted); margin: 0 0 1.1rem; max-inline-size: 64ch; font-size: 0.95rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.6rem; padding: clamp(1rem, 2.5vw, 1.4rem); }
+
+    .checklist { display: grid; gap: 0.6rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+    .check-item {
+      display: flex; align-items: start; gap: 0.65rem;
+      padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 0.45rem; background: var(--bg);
+    }
+    .check-item input[type="checkbox"] { margin-block-start: 0.25rem; inline-size: 1.05rem; block-size: 1.05rem; }
+    .check-item strong { display: block; font-size: 0.92rem; }
+    .check-item span { display: block; font-size: 0.84rem; color: var(--muted); }
+
+    .progress-bar-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+      padding: 0.75rem 0.95rem; border-radius: 0.45rem; background: var(--surface-muted); border: 1px solid var(--border);
+    }
+    progress { flex: 1 1 10rem; block-size: 0.65rem; }
+    .env-probe {
+      margin-block-start: 0.85rem; padding: 0.75rem 0.95rem;
+      border-radius: 0.45rem; border: 1px dashed var(--border);
+      font-size: 0.85rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.9rem; margin-block-end: 1rem; }
+    label.field { display: grid; gap: 0.3rem; font-size: 0.84rem; font-weight: 600; color: var(--muted); }
+    select, input[type="number"] {
+      font: inherit; font-size: 0.92rem; padding: 0.48rem 0.65rem;
+      border: 1px solid var(--border); border-radius: 0.4rem; background: var(--bg); color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.65rem;
+      padding: 0.9rem; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 0.45rem; font-variant-numeric: tabular-nums;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); display: block; }
+    .kpi-val { font-size: 1.2rem; font-weight: 800; }
+    .kpi-val.accent { color: var(--accent); }
+
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--border); border-radius: 0.55rem; background: var(--surface); }
+    table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.89rem; }
+    caption { text-align: start; padding: 0.75rem 0.9rem; font-weight: 700; font-size: 0.9rem; border-block-end: 1px solid var(--border); background: var(--surface-muted); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface-muted); }
+    th, td { padding: 0.65rem 0.9rem; text-align: start; border-block-end: 1px solid var(--border); vertical-align: top; font-variant-numeric: tabular-nums; }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--surface); font-weight: 600; white-space: nowrap; }
+    tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--border); border-radius: 0.45rem; overflow: hidden; }
+      tbody th { position: static; background: var(--surface-muted); border-block-end: 1px solid var(--border); white-space: normal; }
+      tbody td { padding: 0.5rem 0.8rem; border-block-end: 1px solid var(--border); }
+      tbody td:last-child { border-block-end: 0; }
+      table.rtc-table { --l2: "Likely Root Cause"; --l3: "Verified Fix"; }
+      td:nth-child(2)::before { content: var(--l2) ": "; font-weight: 600; color: var(--muted); }
+      td:nth-child(3)::before { content: var(--l3) ": "; font-weight: 600; color: var(--muted); }
+    }
+
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; }
+    .link-card { display: block; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.9rem 1rem; }
+    .link-card:hover { border-color: var(--accent); }
+    .link-card strong { display: block; color: var(--accent); margin-block-end: 0.2rem; font-size: 0.95rem; }
+    .link-card span { font-size: 0.84rem; color: var(--muted); display: block; }
+
+    details.faq { background: var(--surface); border: 1px solid var(--border); border-radius: 0.45rem; padding: 0.75rem 1rem; margin-block-end: 0.6rem; }
+    details.faq summary { font-weight: 600; cursor: pointer; }
+    details.faq p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    code.inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; background: var(--surface-muted); padding: 0.12rem 0.35rem; border-radius: 0.25rem; }
+    footer { border-block-start: 1px solid var(--border); padding-block: 1.5rem 2.25rem; font-size: 0.85rem; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://tengbot.github.io/ai-omegle-alternative-browser-guide/">
+        <span class="brand-ring" aria-hidden="true"></span>
+        ai-omegle-alternative-browser-guide
+      </a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#webrtc-check">WebRTC Checklist</a>
+        <a href="#call-calc">Call Estimator</a>
+        <a href="#troubleshoot">Troubleshooting</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/tengbot/ai-omegle-alternative-browser-guide">GitHub (MIT)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">MIT Browser Guide · PG-13 / SFW · Verified 2026-12-21</p>
+      <h1 id="hero-title">WebRTC Permission Checklist &amp; AI Call Duration Estimator</h1>
+      <p class="lead">
+        Prepare Chrome, Safari, or Edge for smooth browser-based voice and video chat on <a href="https://aivideochat.im/ai-omegle-alternative">AIVideoChat.im Omegle Alternative</a>—strictly PG-13 / SFW, zero random strangers, and your <strong>camera stays off by default</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://aivideochat.im/ai-omegle-alternative">Open Omegle Alternative (No Login)</a>
+        <a class="btn" href="https://aivideochat.im/ai-video-chat">1-on-1 AI Video Chat</a>
+        <a class="btn" href="https://aivideochat.im/">AIVideoChat.im Home</a>
+      </div>
+      <div class="facts-strip">
+        <div class="fact"><span class="fact-label">Free Preview</span><span class="fact-value">40s live video/voice</span></div>
+        <div class="fact"><span class="fact-label">Webcam Privacy</span><span class="fact-value">OFF by default</span></div>
+        <div class="fact"><span class="fact-label">Live Call Rate</span><span class="fact-value">6 cr/min video · 3 cr/min voice</span></div>
+        <div class="fact"><span class="fact-label">One-Time Starter</span><span class="fact-value">$9.90 (100 credits)</span></div>
+      </div>
+    </section>
+
+    <section id="webrtc-check" aria-labelledby="check-heading">
+      <h2 id="check-heading">1. Browser WebRTC Mic &amp; Camera Permission Self-Check</h2>
+      <p class="section-desc">
+        Run through this privacy-first checklist before starting your 40-second free preview. Checking browser API support below is strictly local and never activates your microphone or camera.
+      </p>
+      <div class="card">
+        <ul class="checklist" id="checklist">
+          <li class="check-item">
+            <input type="checkbox" id="chk-https" checked>
+            <label for="chk-https">
+              <strong>Secure HTTPS Context Confirmed</strong>
+              <span>Browsers require HTTPS (<code class="inline">https://</code>) to expose <code class="inline">navigator.mediaDevices.getUserMedia</code>.</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" id="chk-mic">
+            <label for="chk-mic">
+              <strong>Microphone Site Permission Set to Allow</strong>
+              <span>In Chrome/Edge click the lock/tune icon &rarr; Microphone: Allow. In Safari use Settings &rarr; Safari &rarr; Microphone.</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" id="chk-cam-off">
+            <label for="chk-cam-off">
+              <strong>Confirm Camera Stays Off Until You Opt In</strong>
+              <span>Your webcam is <strong>off by default</strong>. Optional live camera vision is never recorded; close Zoom/Meet/OBS tabs only if you choose to enable video.</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" id="chk-aec">
+            <label for="chk-aec">
+              <strong>Echo Cancellation &amp; Audio Output Ready</strong>
+              <span>Wired headphones prevent speaker echo and avoid narrowband Bluetooth HFP audio drops.</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <input type="checkbox" id="chk-net">
+            <label for="chk-net">
+              <strong>Standard Wi-Fi / 5G Network (No Throttled VPN)</strong>
+              <span>Strict corporate VPNs can throttle UDP/ICE media packets and add lip-sync delay.</span>
+            </label>
+          </li>
+        </ul>
+
+        <div class="progress-bar-row">
+          <strong style="font-size:0.88rem;font-variant-numeric:tabular-nums;" id="chk-score">1 / 5 ready</strong>
+          <progress id="chk-progress" max="5" value="1"></progress>
+          <button type="button" class="btn sm" id="probe-caps">Check Browser API Support (No Prompt)</button>
+        </div>
+        <div class="env-probe" id="env-output" aria-live="polite">
+          Click "Check Browser API Support" to inspect secure context, WebRTC, and mediaDevices availability without requesting camera or mic access.
+        </div>
+      </div>
+    </section>
+
+    <section id="call-calc" aria-labelledby="calc-heading">
+      <h2 id="call-calc">2. Call Duration Estimator (6 cr/min Video · 3 cr/min Voice)</h2>
+      <p class="section-desc">
+        One-time credit packs support guest checkout and never expire: <strong>$9.90</strong> Starter (100 cr), <strong>$49.90</strong> Creator (850 cr), and <strong>$99.00</strong> Studio (1,800 cr).
+      </p>
+      <div class="card">
+        <div class="grid-2">
+          <label class="field" for="pack-select">
+            One-Time Credit Pack
+            <select id="pack-select">
+              <option value="100|9.90">Starter — $9.90 (100 cr)</option>
+              <option value="850|49.90">Creator — $49.90 (850 cr)</option>
+              <option value="1800|99.00">Studio — $99.00 (1,800 cr)</option>
+            </select>
+          </label>
+          <label class="field" for="video-min">
+            Planned Live Video Minutes (6 cr/min)
+            <input id="video-min" type="number" min="0" max="600" value="10">
+          </label>
+        </div>
+        <div class="metrics" aria-live="polite">
+          <div><span class="kpi-label">Pack Max Video Time</span><span class="kpi-val" id="m-max-vid">16 min</span></div>
+          <div><span class="kpi-label">Pack Max Voice Time</span><span class="kpi-val" id="m-max-voi">33 min</span></div>
+          <div><span class="kpi-label">Credits Used (Video)</span><span class="kpi-val accent" id="m-used">60 cr</span></div>
+          <div><span class="kpi-label">Leftover Voice Minutes</span><span class="kpi-val accent" id="m-left-voi">13 min</span></div>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin:0.8rem 0 0;" id="m-note"></p>
+      </div>
+    </section>
+
+    <section id="troubleshoot" aria-labelledby="ts-heading">
+      <h2 id="ts-heading">3. Quick WebRTC Troubleshooting Table</h2>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="rtc-cap">
+        <table class="rtc-table">
+          <caption id="rtc-cap">Common browser audio/video symptoms &amp; verified fixes</caption>
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Likely Root Cause</th>
+              <th>Verified Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">No greeting audio</th>
+              <td>Mobile autoplay lock (<code>AudioContext</code> suspended)</td>
+              <td>Tap the call or unmute control once; disable iOS Low Power Mode.</td>
+            </tr>
+            <tr>
+              <th scope="row">Muffled mic audio</th>
+              <td>Bluetooth HFP narrowband profile</td>
+              <td>Switch to wired headphones or built-in laptop mic with AEC.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>NotAllowedError</code></th>
+              <td>Cached mic permission set to Block</td>
+              <td>Reset Microphone to Allow in site settings, then reload the tab.</td>
+            </tr>
+            <tr>
+              <th scope="row">&gt;1.5s lip-sync delay</th>
+              <td>Corporate VPN throttling UDP / ICE</td>
+              <td>Switch to Wi-Fi or 5G and close extra heavy WebGL tabs.</td>
+            </tr>
+            <tr>
+              <th scope="row">Camera unavailable</th>
+              <td>Another app holds the webcam device</td>
+              <td>Close Zoom/Meet/OBS, or stay mic-only (camera stays off).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="links-heading">
+      <h2 id="links-heading">Verified Entry Points (Single-Site: aivideochat.im)</h2>
+      <div class="links-grid">
+        <a class="link-card" href="https://aivideochat.im/ai-omegle-alternative">
+          <strong>AI Omegle Alternative</strong>
+          <span>40s free PG-13 / SFW browser AI video or voice preview. No login, no card, zero strangers.</span>
+        </a>
+        <a class="link-card" href="https://aivideochat.im/ai-video-chat">
+          <strong>1-on-1 AI Video Chat</strong>
+          <span>Real-time browser face-to-face chat with Top 7 fictional AI hosts. Camera off by default.</span>
+        </a>
+        <a class="link-card" href="https://aivideochat.im/">
+          <strong>AIVideoChat.im Home</strong>
+          <span>Browser hub with one-time non-expiring packs from $9.90 (100 cr).</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <details class="faq" open>
+        <summary>Is my webcam turned on automatically?</summary>
+        <p>No. Your webcam is <strong>off by default</strong>, optional live camera vision is never recorded, and uploaded portrait photos are deleted after 24 hours.</p>
+      </details>
+      <details class="faq">
+        <summary>Are conversations moderated and safe for casual chat?</summary>
+        <p>Yes. Conversations remain strictly <strong>PG-13 / SFW</strong> for language practice, brainstorming, and casual banter with synthetic fictional AI characters—zero random stranger exposure.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I recover guest credits on another device?</summary>
+        <p>Use the payment email recovery link on <code class="inline">/account</code>. Failed live calls auto-refund 100% of spent credits.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>MIT License · <a href="https://github.com/tengbot/ai-omegle-alternative-browser-guide">tengbot/ai-omegle-alternative-browser-guide</a></span>
+      <span>Docs target: <a href="https://aivideochat.im/ai-omegle-alternative">aivideochat.im/ai-omegle-alternative</a> · Single-site scope</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const checks = Array.from(document.querySelectorAll('#checklist input[type="checkbox"]'));
+      const score = document.getElementById('chk-score');
+      const prog = document.getElementById('chk-progress');
+
+      function updateChecklist() {
+        const done = checks.filter((c) => c.checked).length;
+        score.textContent = `${done} / ${checks.length} ready`;
+        prog.value = done;
+      }
+      checks.forEach((c) => c.addEventListener('change', updateChecklist));
+
+      document.getElementById('probe-caps').addEventListener('click', () => {
+        const secure = window.isSecureContext;
+        const rtc = typeof RTCPeerConnection === 'function';
+        const md = Boolean(navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function');
+        const perms = Boolean(navigator.permissions && typeof navigator.permissions.query === 'function');
+        document.getElementById('env-output').textContent =
+          `isSecureContext=${secure} · RTCPeerConnection=${rtc} · mediaDevices.getUserMedia=${md} · PermissionsAPI=${perms} (zero devices opened)`;
+        if (secure) document.getElementById('chk-https').checked = true;
+        updateChecklist();
+      });
+
+      const packSel = document.getElementById('pack-select');
+      const vidInput = document.getElementById('video-min');
+
+      function updateCalc() {
+        const [crStr, priceStr] = packSel.value.split('|');
+        const credits = parseInt(crStr, 10);
+        const price = parseFloat(priceStr);
+        const vidMin = Math.max(0, parseInt(vidInput.value || '0', 10));
+        const used = vidMin * 6;
+        const remain = Math.max(0, credits - used);
+        const maxVid = Math.floor(credits / 6);
+        const maxVoi = Math.floor(credits / 3);
+        const leftVoi = Math.floor(remain / 3);
+        document.getElementById('m-max-vid').textContent = `${maxVid} min`;
+        document.getElementById('m-max-voi').textContent = `${maxVoi} min`;
+        document.getElementById('m-used').textContent = `${used.toLocaleString()} cr`;
+        document.getElementById('m-left-voi').textContent = used > credits ? 'Over pack' : `${leftVoi} min`;
+        const effPerVid = (price / (credits / 6)).toFixed(2);
+        const effPerVoi = (price / (credits / 3)).toFixed(2);
+        document.getElementById('m-note').textContent = used > credits
+          ? `Selected plan needs ${used - credits} more credits (choose a larger one-time pack).`
+          : `Effective rate on this pack: ~$${effPerVid}/min live video or ~$${effPerVoi}/min live voice. Non-expiring guest credits.`;
+      }
+
+      packSel.addEventListener('change', updateCalc);
+      vidInput.addEventListener('input', updateCalc);
+      updateChecklist();
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>
